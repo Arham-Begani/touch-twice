@@ -14,6 +14,7 @@ export const NOTES = `
     <li>A flytrap has no neurons. The two share a rule, not a nervous system.</li>
     <li>We gave the nerve cell the plant's threshold so only the clock differs. Real nerve cells usually need many small signals, and their memory ranges from a few milliseconds to over 50.</li>
     <li>Traps vary. In our data the typical 25 °C trap still shut at a 60 second gap; in a 2020 lab study half stopped responding at about 31 seconds. Leaf age, light and season all matter.</li>
+    <li>All six hairs are equal here. In the 2006 study the memory faded faster when two different hairs were touched than when the same hair was touched twice.</li>
     <li>One touch is not always one signal. A slow push on one hair can set off two signals and shut the trap. In the 2006 study about 3 in 100 traps shut after a single touch at 15 °C, and about 14 at 25 °C.</li>
     <li>The six measured values were read off a printed graph by a later author, whose paper is a preprint. Three of them also appear in the 2006 text.</li>
   </ul>

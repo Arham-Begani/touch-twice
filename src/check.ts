@@ -12,7 +12,7 @@ export function checkPanel(root: HTMLElement) {
   const mean = all.reduce((s, p) => s + p.missPoints, 0) / all.length, worst = Math.max(...all.map((p) => p.missPoints));
   root.innerHTML = `
     <h2>Try to break it</h2>
-    <p>In 2006, three botanists touched real flytraps twice, ${GAP_SECONDS} seconds apart, at six temperatures. The dots are what they saw. The line is our model.</p>
+    <p>In 2006, three botanists in Cologne touched real flytraps twice, ${GAP_SECONDS} seconds apart, at six temperatures. The dots are what they saw. The line is our model.</p>
     <svg id="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Share of traps that shut at each temperature, measured and modelled"></svg>
     <p id="talk" aria-live="polite"></p>
     <div class="read"><label for="feel">How much heat speeds up forgetting</label><b id="q"></b></div>

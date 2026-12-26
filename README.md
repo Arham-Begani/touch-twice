@@ -32,7 +32,7 @@ This is a leaky integrate-and-fire model, the simplest standard model of a nerve
 
 ## Is it true?
 
-In 2006, Molis, Patten and Weidner touched real flytraps twice, 60 seconds apart, at six temperatures. The model has three fitted numbers.
+In 2006, Molis, Patten and Weidner, at the University of Cologne's Botanical Institute, touched real flytraps twice, 60 seconds apart, at six temperatures. The model has three fitted numbers.
 
 | Test | Average miss |
 |---|---|
@@ -43,7 +43,7 @@ In 2006, Molis, Patten and Weidner touched real flytraps twice, 60 seconds apart
 
 `npm test` re-runs every one of these. The app shows the hidden-dot test live, so you can hide any dot yourself.
 
-**What this does not show.** Six temperatures, one species and one lab make the rule plausible, not proven. The six values were read off a printed graph by a later author whose paper is a preprint; three of them also appear in the text of the 2006 paper. Traps vary a lot: a 2020 lab study found half stopped responding after about 31 seconds. A flytrap has no neurons. The two share a rule, not a nervous system. The app's Notes screen lists every simplification.
+**What this does not show.** Six temperatures, one species and one lab make the rule plausible, not proven. The six values were read off a printed graph by a later author whose paper is a preprint; three of them also appear in the text of the 2006 paper. The model treats all six hairs alike, though the 2006 study found that memory faded faster when two different hairs were touched. Traps vary a lot: a 2020 lab study found half stopped responding after about 31 seconds. A flytrap has no neurons. The two share a rule, not a nervous system. The app's Notes screen lists every simplification.
 
 **No classroom has used it yet.** The design follows a published result (Crouch et al. 2004): students who predicted a demonstration before seeing it understood it better, and students who only watched did no better than those who never saw it. Whether Touch Twice has that effect is untested. The [lesson plan and evaluation plan](docs/CLASSROOM.md) say how we would find out, and what would change our minds.
 

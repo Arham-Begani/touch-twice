@@ -4,11 +4,13 @@
 
 Touch Twice is a 3D science lesson that runs in a browser. You touch the plant, guess what it will do next, and then try to break the model that runs it.
 
+**[Try it](https://touch-twice.vercel.app)** or **[watch the film](https://touch-twice.vercel.app/film.mp4)** (2 minutes 25 seconds).
+
 ![The flytrap after one touch: the touched lobe glows, and a line at the bottom shows how much of that touch is left](docs/touch.jpg)
 
 ## Try it in one minute
 
-1. Open the site. There is nothing to install and no sign-in.
+1. Open [touch-twice.vercel.app](https://touch-twice.vercel.app). There is nothing to install and no sign-in.
 2. Click one dark hair inside the trap. It glows, and nothing else happens.
 3. Click a second hair before the glow fades. The trap shuts.
 4. Reopen it, turn the temperature up to 40 °C, and wait a little longer. Now two touches are not enough.
@@ -85,7 +87,7 @@ npm run build    # static files in dist/
 
 ## How AI was used
 
-Claude, an AI assistant, wrote most of the code, helped find and check the sources, and helped with the words. Arham Begani chose the direction, set the bar and decided what to enter. The video's voice is AI (Kokoro). The app itself contains no AI model.
+Claude, an AI assistant, wrote most of the code, helped find and check the sources, and helped with the words. Arham Begani chose the direction, set the bar and decided what to enter. The film's voice is AI (Kokoro), and its music was made by code. The app itself contains no AI model.
 
 Built from scratch, starting on 27 December 2026. Libraries: [three.js](https://threejs.org) (MIT). Fonts: Bricolage Grotesque and Atkinson Hyperlegible Next (SIL Open Font License).
 

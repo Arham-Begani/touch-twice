@@ -30,5 +30,6 @@ export const NOTES = `
     <li>Crouch, Fagen, Callan and Mazur (2004). Classroom demonstrations: learning tools or entertainment? <a href="https://doi.org/10.1119/1.1707018">American Journal of Physics 72</a>. Why we ask you to guess first.</li>
   </ul>
   <h3>How it was made</h3>
+  <p><a href="./film.mp4">Watch the film</a> (2 minutes 25 seconds).</p>
   <p>By Arham Begani, a student in Bengaluru, in December 2026. Claude, an AI assistant, wrote most of the code and helped with the research and words. The plant, fly and nerve cell are drawn by code. Built with three.js. Type is Bricolage Grotesque and Atkinson Hyperlegible Next.</p>
 `;

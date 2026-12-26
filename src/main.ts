@@ -137,7 +137,7 @@ function answer(card: Card, said: Answer) {
 function finish() {
   const good = played.filter((p) => p.said === p.right).length, d = diagnose(played);
   override = null; reset(); say('That is a round.', '');
-  panel.innerHTML = `${steps()}<div class="score">${good}<span style="font-size:.45em"> of 6</span></div><p style="font-size:1.2rem;margin-top:1.4rem">${d.text}</p>
+  panel.innerHTML = `${steps()}<div class="score">${good}<span style="font-size:.45em;letter-spacing:-.02em;margin-left:.35em">of 6</span></div><p style="font-size:1.2rem;margin-top:1.4rem">${d.text}</p>
     <button class="do" id="again">Play again with new numbers</button>${d.practise ? '<button class="plain" id="practise">Try the one you missed</button>' : ''}`;
   $('#again').addEventListener('click', startGuess);
   document.querySelector('#practise')?.addEventListener('click', () => { const c = d.practise!; open('touch'); setCreature(c.creature); if (c.creature === 'plant') celsius = c.celsius; controls(); });

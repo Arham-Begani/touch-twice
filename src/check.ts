@@ -21,6 +21,7 @@ export function checkPanel(root: HTMLElement) {
     <button class="plain" id="back" style="margin-left:0">Put it back</button>
     <h3>Why hide a dot?</h3>
     <p>A model with three numbers in it can be bent to fit six dots. Hiding one is a fairer test. We hid each in turn: the model was off by ${mean.toFixed(1)} points on average, and ${worst.toFixed(1)} at worst.</p>
+    <p>The data is sure that heat matters, but loose about how much. Drag the slider: anything from ×1.2 to ×1.8 still misses by under 2.5 points on average.</p>
     <p>It is still six temperatures, one species and one lab. It shows the rule is plausible, not proven.</p>`;
   const svg = root.querySelector<SVGSVGElement>('#chart')!, slider = root.querySelector<HTMLInputElement>('#feel')!;
   const draw = () => {

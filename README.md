@@ -28,7 +28,7 @@ Every touch adds 1 to a running level. The level leaks away. If a touch lifts it
 level(t) = sum of exp(-(t - touch) / tau)        reacts when level >= 1.11
 ```
 
-This is a leaky integrate-and-fire model, the simplest standard model of a nerve cell. Only the clock differs: `tau` is 33 seconds for the plant at 20 °C and 20 milliseconds for the nerve cell. Heat makes the plant forget faster, by a factor of 1.51 for every 10 °C.
+This is a leaky integrate-and-fire model, the simplest standard model of a nerve cell. Only the clock differs: `tau` is 33 seconds for the plant at 20 °C and 20 milliseconds for the nerve cell. Heat makes the plant forget faster, by a factor of about 1.5 for every 10 °C.
 
 ## Is it true?
 
@@ -38,12 +38,13 @@ In 2006, Molis, Patten and Weidner, at the University of Cologne's Botanical Ins
 |---|---|
 | Fitted to all six temperatures | 1.3 points out of 100 |
 | Each temperature hidden in turn, then predicted | 2.6 points (worst 5.1) |
-| The same model, but heat is not allowed to matter | more than 25 points |
+| The same model, but heat is not allowed to matter | 31.6 points |
+| Heat's effect set anywhere from ×1.2 to ×1.8 | under 2.5 points |
 | A different lab's memory time (39.71 s instead of 33.24 s) | 1.3 points |
 
 `npm test` re-runs every one of these. The app shows the hidden-dot test live, so you can hide any dot yourself.
 
-**What this does not show.** Six temperatures, one species and one lab make the rule plausible, not proven. The six values were read off a printed graph by a later author whose paper is a preprint; three of them also appear in the text of the 2006 paper. The model treats all six hairs alike, though the 2006 study found that memory faded faster when two different hairs were touched. Traps vary a lot: a 2020 lab study found half stopped responding after about 31 seconds. A flytrap has no neurons. The two share a rule, not a nervous system. The app's Notes screen lists every simplification.
+**What this does not show.** Six temperatures, one species and one lab make the rule plausible, not proven. The data is sure that heat matters (84 traps in 100 shut at 20 °C, 21 at 30 °C) but loose about how strongly, so the waiting times the app shows are estimates. The six values were read off a printed graph by a later author whose paper is a preprint; three of them also appear in the text of the 2006 paper. The model treats all six hairs alike, though the 2006 study found that memory faded faster when two different hairs were touched. Traps vary a lot: a 2020 lab study found half stopped responding after about 31 seconds. A flytrap has no neurons. The two share a rule, not a nervous system. The app's Notes screen lists every simplification.
 
 **No classroom has used it yet.** The design follows a published result (Crouch et al. 2004): students who predicted a demonstration before seeing it understood it better, and students who only watched did no better than those who never saw it. Whether Touch Twice has that effect is untested. The [lesson plan and evaluation plan](docs/CLASSROOM.md) say how we would find out, and what would change our minds.
 
@@ -68,7 +69,7 @@ Slow computers step down in picture quality by themselves, so the timing stays r
 ```bash
 npm install
 npm run dev      # http://localhost:5173
-npm test         # 19 tests
+npm test         # 20 tests
 npm run build    # static files in dist/
 ```
 

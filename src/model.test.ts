@@ -41,6 +41,9 @@ describe('against Molis et al. 2006', () => {
     expect(other.q10).toBeGreaterThan(1.3);
     expect(other.q10).toBeLessThan(1.7);
   });
+  it('is only loosely sure how strong the heat effect is, and we say so', () => {
+    for (const q10 of [1.2, 1.5, 1.8]) expect(averageMiss(fitMemory(MOLIS_2006, q10))).toBeLessThan(2.5);
+  });
   it('stays between 0 and 1', () => {
     for (let c = 5; c <= 45; c += 5) for (const g of [1, 30, 60, 300]) {
       expect(shareShut(g, c)).toBeGreaterThanOrEqual(0);

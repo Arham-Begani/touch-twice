@@ -216,12 +216,15 @@ if (film) {
   document.fonts.ready.then(() => { frame(0); ready(); });
 } else {
   let last = performance.now(), slow = 0;
-  const judgeFrom = last + 3000; // the first seconds are spent compiling, not drawing
+  let judgeFrom = last + 1500;
   const loop = (t: number) => {
     const ms = t - last; last = t;
     slow = document.hidden || t < judgeFrom || ms > 400 ? 0 : slow * 0.95 + ms * 0.05;
-    if (slow > 48 && quality > 0) { quality--; slow = 0; stage.simplify(); layout(); }
+    // Below 45 frames a second, draw at normal sharpness. Below 21, drop the shadows too.
+    if ((quality === 2 && slow > 22 && devicePixelRatio > 1) || (quality > 0 && slow > 48)) {
+      quality--; slow = 0; judgeFrom = t + 1500; if (quality === 0) stage.simplify(); layout();
+    }
     frame(Math.min(0.12, ms / 1000)); requestAnimationFrame(loop);
   };
-  requestAnimationFrame((t) => { last = t; requestAnimationFrame(loop); ready(); });
+  void stage.warmUp().then(() => requestAnimationFrame((t) => { last = t; judgeFrom = t + 1500; requestAnimationFrame(loop); ready(); }));
 }

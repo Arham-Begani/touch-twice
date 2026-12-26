@@ -169,6 +169,15 @@ export class Stage {
     return { x: r.left + ((p.x + 1) / 2) * r.width, y: r.top + ((1 - p.y) / 2) * r.height };
   }
 
+  /** Prepare every material in both worlds up front, so the first switch between them does not stall. */
+  async warmUp() {
+    const seen = [this.plant, this.nerve.group, this.drop, ...this.splash];
+    const was = seen.map((o) => o.visible);
+    const show = () => seen.forEach((o) => (o.visible = true)), restore = () => seen.forEach((o, i) => (o.visible = was[i]));
+    show(); const ready = this.renderer.compileAsync(this.scene, this.camera); restore(); await ready;
+    show(); this.renderer.render(this.scene, this.camera); restore(); this.renderer.render(this.scene, this.camera);
+  }
+
   /** Drop the shadows, the costliest thing on screen. */
   simplify() { if (this.key.castShadow) { this.key.castShadow = false; } }
 

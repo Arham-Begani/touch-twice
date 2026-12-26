@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Touch Twice: the plant that counts like a nerve cell</title>
+<meta name="description" content="A Venus flytrap ignores one touch and shuts on the second. A nerve cell does the same, a thousand times faster. Touch both, guess first, then check the model against real experiments.">
+<meta name="theme-color" content="#0d2f33">
+<meta property="og:title" content="Touch Twice">
+<meta property="og:description" content="The plant that counts like a nerve cell. Touch it, guess first, then try to break the model.">
+<meta property="og:image" content="./cover.jpg">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+</head>
+<body data-creature="plant" data-tab="touch">
+<canvas id="stage" aria-label="A 3D Venus flytrap. Click inside it to touch a trigger hair."></canvas>
+
+<header>
+  <a class="mark" href="./">Touch Twice</a>
+  <nav aria-label="Sections">
+    <button data-open="touch" aria-current="page">Touch it</button>
+    <button data-open="guess">Guess first</button>
+    <button data-open="check">Check us</button>
+    <button data-open="notes">Notes</button>
+  </nav>
+</header>
+
+<main>
+  <section id="say" aria-live="polite">
+    <h1 id="headline"></h1>
+    <p id="subline"></p>
+  </section>
+
+  <div id="controls">
+    <div class="switch" role="radiogroup" aria-label="Who are you touching?">
+      <button role="radio" data-creature="plant" aria-checked="true">Flytrap</button>
+      <button role="radio" data-creature="nerve" aria-checked="false">Nerve cell</button>
+    </div>
+    <button id="touch">Touch</button>
+    <button id="reopen" hidden>Reopen the trap</button>
+  </div>
+
+  <label id="heat">
+    <span id="heat-value">25 °C</span>
+    <input id="heat-input" type="range" min="15" max="40" step="1" value="25" aria-label="Temperature in degrees Celsius">
+    <span id="heat-note"></span>
+  </label>
+
+  <div id="extras">
+    <button id="speed" aria-pressed="false"></button>
+    <button id="sound" aria-pressed="false">Sound off</button>
+    <button id="share">Copy link to this setup</button>
+  </div>
+
+  <canvas id="trace" role="img" aria-label="How much of each touch is still remembered, over time"></canvas>
+</main>
+
+<aside id="panel" aria-label="Details" hidden></aside>
+
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

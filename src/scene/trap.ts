@@ -111,6 +111,7 @@ export class Trap {
   private hairs: THREE.Mesh[] = [];
   private bend = new Array(6).fill(0);
   private last = -1;
+  private stirred = false;
 
   constructor(detail = 1) {
     const mat = lobeMaterial(this.glow);
@@ -154,7 +155,8 @@ export class Trap {
   update(dt: number) {
     let moving = false;
     this.bend = this.bend.map((b) => { if (b > 0.002) moving = true; return b * Math.exp(-dt * 5); });
-    if (moving || this.close !== this.last) this.pose(this.close);
+    if (this.close !== this.last) this.pose(this.close);
+    if (moving || this.stirred) { this.poseHairs(this.close); this.stirred = moving; }
   }
 
   private pose(c: number) {
@@ -180,6 +182,12 @@ export class Trap {
       this.teeth.setMatrixAt(n++, m);
     }
     this.teeth.instanceMatrix.needsUpdate = true;
+    this.poseHairs(c);
+  }
+
+  /** Hairs bend far more often than the trap moves, so they are placed on their own. */
+  private poseHairs(c: number) {
+    const q = new THREE.Vector3(), t = new THREE.Vector3();
     this.hairs.forEach((h, i) => {
       const side = i < 3 ? 1 : -1, [u, v] = HAIRS[i % 3];
       lobe(side, u, v, c, h.position); lobe(side, u, v - 0.04, c, q);

@@ -16,7 +16,7 @@ export function drawTrace(canvas: HTMLCanvasElement, s: TraceState, seconds = 11
   if (canvas.height !== Math.round(H * ratio)) canvas.height = Math.round(H * ratio);
   const c = canvas.getContext('2d')!;
   c.setTransform(ratio, 0, 0, ratio, 0, 0); c.clearRect(0, 0, W, H);
-  const world = getComputedStyle(document.body).getPropertyValue('--world').trim() || '#0d2f33';
+  const world = s.nerve ? '#1c1238' : '#0d2f33';
   const shade = c.createLinearGradient(0, 0, 0, H);
   shade.addColorStop(0, 'transparent'); shade.addColorStop(0.45, world + 'cc'); shade.addColorStop(1, world);
   c.fillStyle = shade; c.fillRect(0, 0, W, H);
@@ -26,12 +26,18 @@ export function drawTrace(canvas: HTMLCanvasElement, s: TraceState, seconds = 11
   const yOf = (v: number) => base - Math.min(1.95, v) * unit;
 
   const pts: [number, number][] = [];
-  for (let x = -4; x <= nowX; x += 1.5) {
+  const last = s.resets.at(-1) ?? -Infinity, edges = s.touches.map(xOf).filter((x) => x > -4);
+  const xs: number[] = []; for (let x = -4; x <= nowX; x += 5) xs.push(x);
+  for (const e of edges) xs.push(e - 0.6, e + 0.6);
+  for (const r of s.resets) xs.push(xOf(r) - 0.6, xOf(r) + 0.6);
+  xs.sort((a, b) => a - b);
+  for (const x of xs) {
+    if (x < -4 || x > nowX) continue;
     const t = s.now - ((nowX - x) / (nowX / seconds)) * s.speed;
     const since = s.resets.filter((r) => r <= t).at(-1) ?? -Infinity;
     pts.push([x, yOf(levelAt(s.touches.filter((q) => q > since || since === -Infinity), t, s.tau))]);
   }
-  pts.push([nowX, yOf(levelAt(s.touches.filter((q) => q > (s.resets.at(-1) ?? -Infinity)), s.now, s.tau))]);
+  pts.push([nowX, yOf(levelAt(s.touches.filter((q) => q > last), s.now, s.tau))]);
 
   const fill = c.createLinearGradient(0, top, 0, base);
   fill.addColorStop(0, 'rgba(196,242,78,.6)'); fill.addColorStop(1, 'rgba(196,242,78,.06)');

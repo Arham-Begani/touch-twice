@@ -216,9 +216,10 @@ if (film) {
   document.fonts.ready.then(() => { frame(0); ready(); });
 } else {
   let last = performance.now(), slow = 0;
+  const judgeFrom = last + 3000; // the first seconds are spent compiling, not drawing
   const loop = (t: number) => {
     const ms = t - last; last = t;
-    slow = document.hidden ? 0 : slow * 0.9 + ms * 0.1;
+    slow = document.hidden || t < judgeFrom || ms > 400 ? 0 : slow * 0.95 + ms * 0.05;
     if (slow > 48 && quality > 0) { quality--; slow = 0; stage.simplify(); layout(); }
     frame(Math.min(0.12, ms / 1000)); requestAnimationFrame(loop);
   };

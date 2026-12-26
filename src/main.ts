@@ -9,6 +9,7 @@ import { drawTrace, spell } from './trace';
 
 const $ = <T extends HTMLElement>(q: string) => document.querySelector<T>(q)!;
 const stageEl = $<HTMLCanvasElement>('#stage'), traceEl = $<HTMLCanvasElement>('#trace'), panel = $('#panel');
+const extras = $('#extras');
 const stage = new Stage(stageEl);
 const film = new URLSearchParams(location.search).has('film');
 
@@ -104,7 +105,7 @@ function nextCard() {
   celsius = card.creature === 'plant' ? card.celsius : celsius; override = null; reset(); controls();
   say(card.creature === 'plant' ? 'What will it do?' : 'And the nerve cell?', '');
   panel.innerHTML = `${steps()}<h2>${card.story}</h2>
-    <div class="facts"><div>${card.creature === 'plant' ? `${card.celsius} °C` : 'Body heat'}<span>temperature</span></div><div>${card.gap === null ? 'One' : 'Two'}<span>${card.creature === 'plant' ? 'touch' : 'signal'}${card.gap === null ? '' : 's'}</span></div>${card.gap === null ? '' : `<div>${spell(card.gap, true)}<span>apart</span></div>`}</div>
+    <div class="facts"><div>${card.creature === 'plant' ? `${card.celsius} °C` : 'Body heat'}<span>temperature</span></div><div>${card.gap === null ? 'One' : 'Two'}<span>${card.creature === 'plant' ? (card.gap === null ? 'touch' : 'touches') : card.gap === null ? 'signal' : 'signals'}</span></div>${card.gap === null ? '' : `<div>${spell(card.gap, true)}<span>apart</span></div>`}</div>
     <div class="choices">${(['left', 'faded', 'one'] as Answer[]).map((a) => { const [b, s] = CHOICES[a](card); return `<button data-a="${a}"><b>${b}</b>${s}</button>`; }).join('')}</div><div class="verdict" aria-live="polite"></div>`;
   panel.scrollTop = 0;
   panel.querySelectorAll<HTMLButtonElement>('.choices button').forEach((b) => b.addEventListener('click', () => answer(card, b.dataset.a as Answer)));
@@ -195,7 +196,7 @@ function frame(dt: number, draw = true) {
   const r = run();
   stage.update(dt, tau() / speed(), level(), draw);
   if (!draw) return;
-  drawTrace(traceEl, { touches: r.touches, resets: r.resets, now: r.now, tau: tau(), speed: speed(), shut: r.done, nerve: creature === 'nerve' });
+  drawTrace(traceEl, { touches: r.touches, resets: r.resets, now: r.now, tau: tau(), speed: speed(), shut: r.done, nerve: creature === 'nerve', clear: tab === 'touch' ? extras.offsetLeft + extras.offsetWidth + 14 : 0 });
 }
 
 const asked = new URLSearchParams(location.search);

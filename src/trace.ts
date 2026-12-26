@@ -1,6 +1,6 @@
 import { THRESHOLD, levelAt } from './model';
 
-export interface TraceState { touches: number[]; now: number; tau: number; speed: number; shut: boolean; nerve: boolean; resets: number[] }
+export interface TraceState { touches: number[]; now: number; tau: number; speed: number; shut: boolean; nerve: boolean; resets: number[]; /** Labels stay right of this, so they never sit on the links. */ clear: number }
 
 /** "14 seconds", "19 milliseconds", "2 minutes". */
 export function spell(seconds: number, short = false) {
@@ -49,7 +49,7 @@ export function drawTrace(canvas: HTMLCanvasElement, s: TraceState, seconds = 11
   const shown = s.touches.filter((t) => xOf(t) > -W * 0.4);
   shown.forEach((t, i) => {
     const x = xOf(t); c.beginPath(); c.arc(x, base, 5.5, 0, 7); c.fill();
-    if (i) { const p = xOf(shown[i - 1]); if (x - p > 54) { c.beginPath(); c.moveTo(p + 9, base + 0.5); c.lineTo(x - 9, base + 0.5); c.stroke(); c.fillText(spell(t - shown[i - 1], true) + ' apart', Math.max(60, (p + x) / 2), base + 21); } }
+    if (i) { const p = xOf(shown[i - 1]); if (x - p > 54) { c.beginPath(); c.moveTo(p + 9, base + 0.5); c.lineTo(x - 9, base + 0.5); c.stroke(); const text = spell(t - shown[i - 1], true) + ' apart', half = c.measureText(text).width / 2, at = Math.max(s.clear + half, half + 8, (p + x) / 2); if (at + half < x) c.fillText(text, at, base + 21); } }
   });
   const [, y] = pts.at(-1)!;
   c.beginPath(); c.arc(nowX, y, 7.5, 0, 7); c.fillStyle = '#c4f24e'; c.fill();

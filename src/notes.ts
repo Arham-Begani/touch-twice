@@ -1,6 +1,7 @@
 export const NOTES = `
   <h2>What is going on here</h2>
   <p>Each touch adds one to a running level. The level leaks away at a steady rate, like water from a bucket with a hole. If a touch lifts it over a line, the trap shuts. A nerve cell follows the same rule when it adds up signals, only its bucket empties in milliseconds.</p>
+  <p>Look closely at the glow. Each cell goes dark at its own moment, so when 60% of a touch is left, about 60% of the cells are still lit.</p>
   <h3>For Class 10: Control and Coordination</h3>
   <ul>
     <li><b>How does a plant pass on a touch without nerves?</b> Electrical and chemical signals travel from cell to cell. Plants have no special tissue just for this job; animals do.</li>

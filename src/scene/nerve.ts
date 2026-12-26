@@ -24,7 +24,7 @@ function material(g: GlowUniforms, spike: { value: number }) {
     Object.assign(s.uniforms, g, { uSpike: spike });
     s.vertexShader = 'attribute float aPath; varying float vPath; varying vec3 vPos;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vPath = aPath; vPos = position;');
     s.fragmentShader = `varying float vPath; varying vec3 vPos; uniform float uSpike;\n${GLOW_GLSL}` + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
-      vec2 tr = traceAt(vPos);
+      vec2 tr = traceAt(vPos); tr.x = 1.35 * tr.x / (1.0 + 0.35 * tr.x);
       float body = smoothstep(0.75, 0.0, vPath);
       diffuseColor.rgb *= 1.0 - 0.85 * clamp((tr.x * 0.8 + tr.y) * body, 0.0, 1.0);`).replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
       totalEmissiveRadiance += uGlow * uGain * (tr.x * 0.56 * body + tr.y * 0.5 * body);

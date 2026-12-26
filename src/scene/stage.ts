@@ -43,7 +43,8 @@ export class Stage {
   private shut = 0; private shutTarget = 0;
   private flySeat = -1;
   /** A raindrop, for the times the visitor is only weather. */
-  private drop = new THREE.Mesh(new THREE.SphereGeometry(0.11, 24, 18), new THREE.MeshPhysicalMaterial({ color: 0xdff4ff, roughness: 0.04, metalness: 0.1, transparent: true, opacity: 0.72, clearcoat: 1 }));
+  private drop = new THREE.Mesh(new THREE.SphereGeometry(0.11, 24, 18), new THREE.MeshPhysicalMaterial({ color: 0x9fdcff, roughness: 0.03, metalness: 0.15, transparent: true, opacity: 0.55, clearcoat: 1 }));
+  private splash = Array.from({ length: 8 }, (_, i) => { const m = new THREE.Mesh(this.drop.geometry, this.drop.material); m.scale.setScalar(0.22 + 0.07 * (i % 3)); m.visible = false; return m; });
   private rain = { hair: 0, t: -1 };
   private ages: { plant: number[]; nerve: number[] } = { plant: [], nerve: [] };
   private key: THREE.DirectionalLight;
@@ -78,7 +79,7 @@ export class Stage {
     this.halo.scale.setScalar(6.5);
     this.scene.add(this.halo);
     this.plant.add(this.fly.group);
-    this.fly.group.position.set(1.4, 3.4, -3); this.plant.add(this.drop); this.drop.visible = false; this.flyOff();
+    this.fly.group.position.set(1.4, 3.4, -3); this.plant.add(this.drop, ...this.splash); this.drop.visible = false; this.flyOff();
     this.settle();
   }
 
@@ -100,23 +101,25 @@ export class Stage {
     }
     // Sphagnum moss: little stars packed over a low mound.
     const star = new THREE.BufferGeometry(), pts: number[] = [], idx: number[] = [];
-    for (let k = 0; k < 11; k++) {
-      const a = k * 2.4, el = 0.25 + 1.2 * (k / 11), d = V(Math.cos(a) * Math.cos(el), Math.sin(el), Math.sin(a) * Math.cos(el)), s = V(-Math.sin(a), 0, Math.cos(a)).multiplyScalar(0.17), n = pts.length / 3;
+    for (let k = 0; k < 9; k++) {
+      const a = k * 2.4, el = 0.22 + 1.2 * (k / 9), d = V(Math.cos(a) * Math.cos(el), Math.sin(el), Math.sin(a) * Math.cos(el)), s = V(-Math.sin(a), 0, Math.cos(a)).multiplyScalar(0.17), n = pts.length / 3;
       const mid = d.clone().multiplyScalar(0.45), tip = d.clone().multiplyScalar(1).add(V(0, 0.08, 0));
       pts.push(0, 0, 0, mid.x + s.x, mid.y, mid.z + s.z, mid.x - s.x, mid.y, mid.z - s.z, tip.x, tip.y, tip.z); idx.push(n, n + 1, n + 2, n + 1, n + 3, n + 2);
     }
     star.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3)); star.setIndex(idx); star.computeVertexNormals();
-    const COUNT = 9500, moss = new THREE.InstancedMesh(star, new THREE.MeshStandardMaterial({ roughness: 0.85, side: THREE.DoubleSide }), COUNT);
+    const COUNT = 9500, moss = new THREE.InstancedMesh(star, new THREE.MeshLambertMaterial({ side: THREE.DoubleSide }), COUNT);
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), c = new THREE.Color(), pal = [0x4d6a2c, 0x64803a, 0x3a5628, 0x7a3a30, 0x5e2a2c, 0x7d7a3c];
     const mound = (x: number, z: number) => -1.62 + 0.34 * Math.sin(x * 0.7 + 1) * Math.cos(z * 0.6) + 0.13 * Math.sin(x * 2.3 + z * 1.7);
+    // Nearest the camera first, so stars hidden behind others are never shaded.
+    const spots = Array.from({ length: COUNT }, () => { const r = 10.5 * Math.sqrt(rnd()), a = rnd() * 6.283; return { x: r * Math.cos(a) - 0.8, z: r * Math.sin(a) }; }).sort((p, q) => Math.hypot(p.x - 6.5, p.z - 2.2) - Math.hypot(q.x - 6.5, q.z - 2.2));
     for (let i = 0; i < COUNT; i++) {
-      const r = 10.5 * Math.sqrt(rnd()), a = rnd() * 6.283, x = r * Math.cos(a) - 0.8, z = r * Math.sin(a), s = 0.085 + 0.085 * rnd();
+      const { x, z } = spots[i], s = 0.085 + 0.085 * rnd();
       q.setFromEuler(new THREE.Euler((rnd() - 0.5) * 0.8, rnd() * 6.3, (rnd() - 0.5) * 0.8));
       m.compose(V(x, mound(x, z), z), q, V(s, s * (0.8 + 0.5 * rnd()), s)); moss.setMatrixAt(i, m);
-      const patch = Math.sin(x * 0.9 + 2) + Math.cos(z * 1.1); c.setHex(pal[patch > 0.9 ? 3 + Math.floor(rnd() * 2) : Math.floor(rnd() * 3 + (rnd() > 0.93 ? 3 : 0))]).multiplyScalar(0.34 + 0.4 * rnd()); moss.setColorAt(i, c);
+      const patch = Math.sin(x * 0.9 + 2) + Math.cos(z * 1.1); c.setHex(pal[patch > 0.9 ? 3 + Math.floor(rnd() * 2) : Math.floor(rnd() * 3 + (rnd() > 0.93 ? 3 : 0))]).multiplyScalar(0.4 + 0.46 * rnd()); moss.setColorAt(i, c);
     }
     moss.receiveShadow = true; this.plant.add(moss);
-    const soil = new THREE.Mesh(new THREE.PlaneGeometry(26, 26, 60, 60).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x1d2b16, roughness: 1 }));
+    const soil = new THREE.Mesh(new THREE.PlaneGeometry(26, 26, 60, 60).rotateX(-Math.PI / 2), new THREE.MeshLambertMaterial({ color: 0x1d2b16 }));
     const sp = soil.geometry.attributes.position; for (let i = 0; i < sp.count; i++) sp.setY(i, mound(sp.getX(i), sp.getZ(i)) - 0.02); soil.geometry.computeVertexNormals(); soil.receiveShadow = true; this.plant.add(soil);
   }
 
@@ -192,11 +195,14 @@ export class Stage {
     this.trap.update(dt); this.nerve.update(dt); this.fly.update(dt);
     if (this.flySeat >= 0) { this.fly.goTo(this.seat(this.flySeat), false); if (this.shut > 0.3) this.fly.goTo(this.trap.group.localToWorld(V(0.1, 0.55, 0)), false); }
 
+    this.fly.group.scale.setScalar(1.12 - 0.44 * Math.min(1, this.shut)); // folds its legs in, so none poke through the lobes
+
     if (this.rain.t >= 0) {
       const t = (this.rain.t += dt), land = this.seat(this.rain.hair);
       this.drop.visible = t < 0.75;
-      this.drop.position.copy(land); this.drop.position.y += Math.max(0, 4.4 * (1 - (t / 0.4) ** 2)) - 0.1;
+      this.drop.position.copy(land); this.drop.position.y += Math.max(0, 2.7 * (1 - (t / 0.4) ** 1.35)) - 0.1;
       const flat = Math.max(0, (t - 0.4) / 0.35); this.drop.scale.set(1 + flat * 1.8, Math.max(0.05, 1.25 - flat * 1.2), 1 + flat * 1.8);
+      const s = t - 0.4; this.splash.forEach((m, i) => { m.visible = s > 0 && s < 0.55; const a = i * 0.785 + 0.3, v = 1.15 + 0.4 * (i % 3); m.position.set(land.x + Math.cos(a) * v * s, land.y - 0.05 + (2.1 + 0.5 * (i % 2)) * s - 6.4 * s * s, land.z + Math.sin(a) * v * s); });
       if (t > 2) this.rain.t = -1;
     } else this.drop.visible = false;
 

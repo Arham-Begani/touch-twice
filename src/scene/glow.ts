@@ -35,6 +35,6 @@ export const GLOW_GLSL = /* glsl */ `
       sum += smoothstep(0.0, 0.16, late) * exp(-max(late, 0.0) / uTau);
       front += exp(-pow((late - 0.05) * 11.0, 2.0)) * step(uAge[i], 2.0);
     }
-    return vec2(1.35 * sum / (1.0 + 0.35 * sum), front);
+    return vec2(sum, front);
   }
 `;

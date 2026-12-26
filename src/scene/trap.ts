@@ -33,6 +33,10 @@ function lobeMaterial(g: GlowUniforms) {
     s.vertexShader = LOBE_VERT + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vLobe = aUv; vFlat = aFlat;');
     s.fragmentShader = `varying vec2 vLobe; varying vec3 vFlat;\n${GLOW_GLSL}
       float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+      // Nearest cell: x is its own random number, y is how far this point is from the cell's wall.
+      vec2 tissue(vec2 p){ vec2 i = floor(p), f = fract(p); float d1 = 9.0, d2 = 9.0, id = 0.0;
+        for (int a = -1; a <= 1; a++) for (int b = -1; b <= 1; b++) { vec2 g = vec2(float(a), float(b)); vec2 o = g + 0.5 + 0.7 * (vec2(h21(i + g), h21(i + g + 19.0)) - 0.5) - f; float d = dot(o, o); if (d < d1) { d2 = d1; d1 = d; id = h21(i + g + 53.0); } else if (d < d2) d2 = d; }
+        return vec2(id, sqrt(d2) - sqrt(d1)); }
       float gland(vec2 p){ vec2 i = floor(p), f = fract(p) - 0.5; vec2 o = (vec2(h21(i), h21(i + 7.0)) - 0.5) * 0.5; return smoothstep(0.24, 0.08, length(f - o)); }
     ` + s.fragmentShader
       .replace('#include <color_fragment>', `#include <color_fragment>
@@ -52,13 +56,16 @@ function lobeMaterial(g: GlowUniforms) {
         diffuseColor.rgb = inner ? face : back;
         vec2 tr = traceAt(vFlat);
         // Glowing tissue swaps its own colour for the glow, so lime stays lime over red.
-        float lit = clamp(uGain * (inner ? 1.0 : 0.6) * (tr.x * 0.85 + tr.y), 0.0, 1.0);
-        diffuseColor.rgb *= 1.0 - 0.8 * lit;
+        // Each cell goes dark at its own moment, so 60% remembered means about 60% of the cells are lit.
+        vec2 cellAt = tissue(vFlat.xy * 16.0);
+        float want = 0.04 + 0.94 * cellAt.x;
+        float on = smoothstep(want - 0.05, want + 0.05, tr.x) * (0.62 + 0.38 * smoothstep(0.0, 0.16, cellAt.y));
+        float lit = clamp(uGain * (inner ? 1.0 : 0.7) * (on * 0.95 + tr.y), 0.0, 1.0);
+        diffuseColor.rgb *= 1.0 - 0.92 * lit;
       `)
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>\n roughnessFactor = mix(roughnessFactor, 0.16, dots * 0.8);`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-        float cell = 0.72 + 0.5 * h21(floor(vFlat.xy * 60.0));
-        totalEmissiveRadiance += uGlow * uGain * (inner ? 1.0 : 0.55) * (tr.x * (0.3 + 0.22 * vein + 0.32 * dots) * cell + tr.y * 0.6);
+        totalEmissiveRadiance += uGlow * uGain * (inner ? 1.0 : 0.6) * (on * (0.5 + 0.06 * vein + 0.1 * dots) * (1.0 + 0.25 * min(tr.x - 1.0, 1.0) * step(1.0, tr.x)) + tr.y * 0.5);
         vec3 toLight = normalize(vec3(0.4, 0.9, -0.3));
         totalEmissiveRadiance += diffuseColor.rgb * 0.13 * pow(max(0.0, dot(normalize(vViewPosition), normal)), 1.5);
       `);

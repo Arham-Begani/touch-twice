@@ -16,6 +16,10 @@ Touch Twice is a 3D science lesson that runs in a browser. You touch the plant, 
 
 Then open **Guess first** for six questions with fresh numbers, or **Check us** to test the model against a real experiment.
 
+## Why it exists
+
+Before being taught it, only 11 of 311 anatomy students in [one study](https://hdl.handle.net/10365/27280) could draw how nerve signals add up. That idea is the difference between "a nerve carries a message" and "a nerve cell decides". It is hard to see because it happens in milliseconds. A flytrap does something very similar in seconds, in plain view.
+
 ## The rule
 
 Every touch adds 1 to a running level. The level leaks away. If a touch lifts it over a line, the creature reacts.
@@ -24,7 +28,7 @@ Every touch adds 1 to a running level. The level leaks away. If a touch lifts it
 level(t) = sum of exp(-(t - touch) / tau)        reacts when level >= 1.11
 ```
 
-Only the clock differs: `tau` is 33 seconds for the plant at 20 °C and 20 milliseconds for the nerve cell. Heat makes the plant forget faster, by a factor of 1.51 for every 10 °C.
+This is a leaky integrate-and-fire model, the simplest standard model of a nerve cell. Only the clock differs: `tau` is 33 seconds for the plant at 20 °C and 20 milliseconds for the nerve cell. Heat makes the plant forget faster, by a factor of 1.51 for every 10 °C.
 
 ## Is it true?
 
@@ -41,7 +45,7 @@ In 2006, Molis, Patten and Weidner touched real flytraps twice, 60 seconds apart
 
 **What this does not show.** Six temperatures, one species and one lab make the rule plausible, not proven. The six values were read off a printed graph by a later author whose paper is a preprint; three of them also appear in the text of the 2006 paper. Traps vary a lot: a 2020 lab study found half stopped responding after about 31 seconds. A flytrap has no neurons. The two share a rule, not a nervous system. The app's Notes screen lists every simplification.
 
-**No classroom has used it yet.** The design follows a published result (Crouch et al. 2004): students who predicted a demonstration before seeing it understood it better, and students who only watched did no better than those who never saw it. Whether Touch Twice has that effect is untested.
+**No classroom has used it yet.** The design follows a published result (Crouch et al. 2004): students who predicted a demonstration before seeing it understood it better, and students who only watched did no better than those who never saw it. Whether Touch Twice has that effect is untested. The [lesson plan and evaluation plan](docs/CLASSROOM.md) say how we would find out, and what would change our minds.
 
 ## How it is built
 
@@ -75,6 +79,7 @@ npm run build    # static files in dist/
 - Burri et al. (2020). PLOS Biology. [doi:10.1371/journal.pbio.3000740](https://doi.org/10.1371/journal.pbio.3000740)
 - Rahman (2026). Preprint, not peer reviewed. [preprints.org/manuscript/202610.1154](https://www.preprints.org/manuscript/202610.1154)
 - Eliasmith lab. [Membrane time constants](https://www.compneuro.uwaterloo.ca/research/constants-constraints/membrane-time-constant-tau_rc.html)
+- Slominski (2014). *Drawing on Student Knowledge in Human Anatomy and Physiology.* MS thesis, North Dakota State University. [hdl:10365/27280](https://hdl.handle.net/10365/27280)
 - Crouch, Fagen, Callan, Mazur (2004). American Journal of Physics 72. [doi:10.1119/1.1707018](https://doi.org/10.1119/1.1707018)
 
 ## How AI was used

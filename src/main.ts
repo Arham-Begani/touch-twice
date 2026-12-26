@@ -35,6 +35,9 @@ function say(head: string, sub: string) {
   if (p.innerHTML !== sub) p.innerHTML = sub;
 }
 
+/** Below this share, the app has already said the touch is forgotten, so the next one is simply a first touch. */
+const GONE = 0.06;
+
 function touch(where?: number) {
   const r = run();
   if (creature === 'plant' && r.done) return;
@@ -50,7 +53,7 @@ function touch(where?: number) {
     const left = Math.round(before * 100);
     say(plant ? 'Snap.' : 'It fires.', live().filter((t) => remembered(r.now - t, tau()) > 0.05).length > 2 ? `Your ${first === 'touch' ? 'touches' : 'signals'} added up. There was still <b>${left}%</b> of a ${first} left when the last one landed.` : `The second ${first} came <b>${spell(gap)}</b> after the first. <b>${left}%</b> of the first was still there.`);
     if (!plant) later(1.5, () => { r.resets.push(r.now); r.done = false; });
-  } else if (prior !== undefined && r.now - prior > 0) {
+  } else if (prior !== undefined && r.now - prior > 0 && !(tab === 'touch' && before < GONE)) {
     const gap = r.now - prior;
     say('Too late.', `You waited <b>${spell(gap)}</b>. Only <b>${Math.max(0, Math.round(before * 100))}%</b> of the first ${first} was left, so this one counts as a new first.`);
   } else say('It felt that.', '');
@@ -69,7 +72,7 @@ function narrate() {
   const left = remembered(r.now - t.at(-1)!, tau()), head = $('#headline').textContent;
   if (head === 'Too late.' && r.now - t.at(-1)! < 3.2 * speed()) return;
   const thing = creature === 'plant' ? 'touch' : 'signal';
-  if (level() < 0.06) say('Forgotten.', `That ${thing} has faded away. The next one counts as the first again.`);
+  if (level() < GONE) say('Forgotten.', `That ${thing} has faded away. The next one counts as the first again.`);
   else say('It felt that.', `<b>${Math.round(left * 100)}%</b> of that ${thing} is still there. ${creature === 'plant' ? 'Touch it again' : 'Send another'} before it fades.`);
 }
 

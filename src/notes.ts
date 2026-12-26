@@ -1,6 +1,6 @@
 export const NOTES = `
   <h2>What is going on here</h2>
-  <p>Each touch adds one to a running level. The level leaks away at a steady rate, like water from a bucket with a hole. If a touch lifts it over a line, the trap shuts. A nerve cell follows the same rule when it adds up signals, only its bucket empties in milliseconds.</p>
+  <p>Each touch adds one to a running level. The level leaks away at a steady rate, like water from a bucket with a hole. If a touch lifts it over a line, the trap shuts. A nerve cell follows the same rule when it adds up signals, only its bucket empties in milliseconds. Scientists call this a leaky integrate-and-fire model. It is the simplest standard model of a nerve cell.</p>
   <p>Look closely at the glow. Each cell goes dark at its own moment, so when 60% of a touch is left, about 60% of the cells are still lit.</p>
   <h3>For Class 10: Control and Coordination</h3>
   <ul>
@@ -8,6 +8,7 @@ export const NOTES = `
     <li><b>How does a plant move without muscles?</b> Its cells change shape by changing how much water they hold.</li>
     <li><b>What is different about touch-me-not?</b> It folds after one touch. The flytrap usually needs two.</li>
   </ul>
+  <p>Teachers: there is a <a href="https://github.com/Arham-Begani/touch-twice/blob/main/docs/CLASSROOM.md">20-minute lesson plan</a>.</p>
   <h3>What we simplified</h3>
   <ul>
     <li>A flytrap has no neurons. The two share a rule, not a nervous system.</li>
@@ -23,6 +24,7 @@ export const NOTES = `
     <li>Burri et al. (2020). A single touch can provide sufficient mechanical stimulation to trigger Venus flytrap closure. <a href="https://doi.org/10.1371/journal.pbio.3000740">PLOS Biology</a>.</li>
     <li>Rahman (2026). <a href="https://www.preprints.org/manuscript/202610.1154">Preprint</a>, not peer reviewed. Source of the digitised values and the 33 second calcium decay time.</li>
     <li>Eliasmith lab. <a href="https://www.compneuro.uwaterloo.ca/research/constants-constraints/membrane-time-constant-tau_rc.html">Membrane time constants of nerve cells</a>.</li>
+    <li>Slominski (2014). <a href="https://hdl.handle.net/10365/27280">Drawing on student knowledge in human anatomy and physiology</a>. Before being taught it, 11 of 311 students could draw how nerve signals add up.</li>
     <li>Crouch, Fagen, Callan and Mazur (2004). Classroom demonstrations: learning tools or entertainment? <a href="https://doi.org/10.1119/1.1707018">American Journal of Physics 72</a>. Why we ask you to guess first.</li>
   </ul>
   <h3>How it was made</h3>
